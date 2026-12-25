@@ -3632,5 +3632,279 @@ if(typeof buildViews==='function'){var _bv=buildViews;buildViews=function(){var 
 try{buildNav();if(typeof render==='function')render()}catch(e){if(window.console)console.error(e)}
 })();
 </script>
+<!-- ===== مطابقة الأساسي: سدّ النواقص 2026-12-26 (داكن تلقائي/بطاقات/حذف بخطوتين/بطاقة نسخة جانبية/شارات) ===== -->
+<style>
+/* داكن تلقائي حسب نظام الجهاز ما لم يختر المستخدم يدوياً */
+@media (prefers-color-scheme:dark){
+ html:not(.theme-manual-light){--bg:#10112B;--paper:#10112B;--surface:#1B1D42;--card:#1B1D42;--ink:#EEF0FF;--muted:#B9BCE0;
+  --line:#33366B;--indigo:#818CF8;--emerald:#34D399;--orange:#FB923C;--th-bg:#26285A;--input-bg:#15173A;--input-line:#33366B;
+  --indigo-soft:#26285A;--emerald-soft:#123B2E;--orange-soft:#3A2415}
+ html:not(.theme-manual-light) .topbar{background:rgba(16,17,43,.92)!important}
+ html:not(.theme-manual-light) th{background:#26285A;color:#C7D2FE}
+ html:not(.theme-manual-light) .btn.ghost{color:#EEF0FF}
+ html:not(.theme-manual-light) .bottom-nav{background:linear-gradient(180deg,rgba(27,29,66,.88),rgba(27,29,66,.66))!important;border-color:rgba(255,255,255,.22)!important}
+ html:not(.theme-manual-light) .bottom-nav button{color:#B9BCE0}
+}
+/* زجاج أبيض 55% للبطاقات على الشاشة فقط */
+@media screen{
+ .card,.bento .tile,.lang-card{background:rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.7);border-radius:20px}
+ html[data-theme="dark"] .card,html[data-theme="dark"] .bento .tile,html[data-theme="dark"] .lang-card{
+  background:rgba(27,29,66,.55);border-color:rgba(255,255,255,.14)}
+ .bento .welcome,.bento .tv-tile{border-radius:20px}
+ .bento .tile.welcome{background:radial-gradient(420px 220px at 0 0,rgba(249,115,22,.35),transparent 60%),linear-gradient(120deg,#312E81,#4F46E5 55%,#047857)!important;border:0;color:#fff}
+ .bento .tile.tv-tile{background:linear-gradient(120deg,#312E81,#047857)!important;border:2px solid var(--sun);color:#fff}
+ .bento .setup-tile{background:rgba(224,231,255,.65)}
+ .bento .alert-tile{background:rgba(255,243,234,.75)}
+ html[data-theme="dark"] .bento .setup-tile{background:rgba(38,40,90,.65)}
+ html[data-theme="dark"] .bento .alert-tile{background:rgba(58,36,21,.75)}
+}
+input,select,textarea{font-size:16px}
+table{font-variant-numeric:tabular-nums}
+td{border-top:0;border-left:0;border-right:0}
+/* شارات الأقسام بألوان الأساسي */
+.nav-badge.indigo{background:#E0E7FF;color:#312E81}
+.nav-badge.green{background:#D9F5E5;color:#065F46}
+.nav-badge.orange{background:#F97316;color:#fff}
+.bottom-nav .cap-badge.indigo{background:#4F46E5}
+.bottom-nav .cap-badge.orange{background:#F97316}
+/* بطاقة النسخة الاحتياطية في أسفل الشريط الجانبي */
+.side-backup{margin:10px 0 8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.12);
+ border:1px solid rgba(255,255,255,.22);color:#EEF0FF;font-size:12.5px}
+.side-backup b{display:block;font-size:13px;color:#fff}
+.side-backup .bk-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:7px 0}
+.side-backup .bk-bar i{display:block;height:100%;border-radius:99px}
+.side-backup .bk-bar i.ok{background:#34D399}
+.side-backup .bk-bar i.warn{background:#F97316}
+.side-backup button{width:100%;min-height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.4);
+ background:rgba(255,255,255,.16);color:#fff;font-weight:800;cursor:pointer;font-size:13px}
+.side-director{color:#C7D2FE;font-size:12px;line-height:1.7;margin-top:6px}
+.brand-date{color:#C7D2FE;font-size:12px;margin-top:2px}
+@media(min-width:1024px){
+ .side-backup,.side-director,.brand-date{opacity:0;transition:opacity .18s}
+ aside:hover .side-backup,aside:focus-within .side-backup,body.sidebar-pinned .side-backup,
+ aside:hover .side-director,aside:focus-within .side-director,body.sidebar-pinned .side-director,
+ aside:hover .brand-date,aside:focus-within .brand-date,body.sidebar-pinned .brand-date{opacity:1}
+}
+/* بطاقات صغيرة وبينتو ملوّنة بالتناوب */
+.small-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;grid-column:1/-1}
+@media(min-width:1024px){.small-cards{grid-template-columns:repeat(5,1fr)}}
+.small-card{border-radius:18px;padding:14px;cursor:pointer;position:relative;overflow:hidden;
+ background:rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.7);
+ box-shadow:var(--shadow)}
+html[data-theme="dark"] .small-card{background:rgba(27,29,66,.55);border-color:rgba(255,255,255,.14)}
+.small-card:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--indigo)}
+.small-card.em:before{background:#047857}.small-card.or:before{background:var(--sun)}
+.small-card h4{margin:0 0 4px;font-size:14px}.small-card .big{font-size:23px;font-weight:800;line-height:1.3}
+.bento .tile.alt-indigo{background:rgba(224,231,255,.7)}
+.bento .tile.alt-emerald{background:rgba(217,245,229,.7)}
+.bento .tile.alt-orange{background:rgba(255,243,234,.8)}
+html[data-theme="dark"] .bento .tile.alt-indigo{background:rgba(38,40,90,.7)}
+html[data-theme="dark"] .bento .tile.alt-emerald{background:rgba(18,59,46,.7)}
+html[data-theme="dark"] .bento .tile.alt-orange{background:rgba(58,36,21,.8)}
+.welcome .greet{font-size:15px;opacity:.95}.welcome .clock{font-variant-numeric:tabular-nums;font-weight:800}
+.welcome .now-next{margin-top:6px;font-size:14.5px;background:rgba(255,255,255,.14);
+ border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 12px;display:inline-block}
+.alert .fix-btn{margin-inline-start:8px;min-height:32px;padding:2px 12px;font-size:13px}
+/* حذف بخطوتين */
+.btn.danger.armed{background:#B3261E!important;color:#fff!important;border-radius:10px;font-weight:800}
+.del-cancel{min-height:34px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);
+ background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;margin-inline-start:6px}
+.lang-card .lang-switch button.on{box-shadow:0 0 0 3px var(--indigo-soft),0 6px 14px -8px rgba(79,70,229,.9)}
+@media print{.side-backup,.side-director,.brand-date,.del-cancel{display:none!important}}
+</style>
+<script>
+(function(){
+/* --- داكن تلقائي: يتبع الجهاز ما لم يبدّل المستخدم يدوياً --- */
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+function themeManual(){try{return localStorage.getItem('schoolThemeManual')==='1'}catch(e){return false}}
+var _applyTheme=applyTheme;
+applyTheme=function(){
+  if(!themeManual()&&mq&&mq.matches){
+    document.documentElement.setAttribute('data-theme','dark');
+    document.documentElement.classList.remove('theme-manual-light');
+    var b=$('#themeBtn');if(b)b.textContent='☀️ الوضع الفاتح';
+    return;
+  }
+  _applyTheme();
+  document.documentElement.classList.toggle('theme-manual-light',themeManual()&&S.settings.theme!=='dark');
+};
+var _toggleTheme=toggleTheme;
+toggleTheme=function(){
+  var darkNow=document.documentElement.getAttribute('data-theme')==='dark';
+  try{localStorage.setItem('schoolThemeManual','1')}catch(e){}
+  S.settings.theme=darkNow?'light':'dark';applyTheme();save();
+};
+if(mq&&mq.addEventListener)mq.addEventListener('change',function(){if(!themeManual())applyTheme()});
+try{applyTheme()}catch(e){}
+
+/* --- شارات بألوان الأساسي: امتحانات الأسبوع نيلي فاتح، توزيعات المراقبين أخضر، الأرشيف، غائبو اليوم برتقالي --- */
+function exactBadges(){
+  try{
+    ensureNew();var t=todayStr();
+    var absent=Object.values(S.attendance[t]||{}).filter(function(a){return a.status==='absent'}).length;
+    var week=S.exams.filter(function(e){return e.date>=t&&e.date<=addDays(t,7)}).length;
+    var inv=0;Object.values(S.inv.assignments||{}).forEach(function(d){inv+=Object.values(d).filter(Boolean).length});
+    var arch=(S.archive||[]).length;
+    var map={examSchedule:[week,'indigo'],invigilators:[inv,'green'],archive:[arch,'indigo'],attendance:[absent,'orange']};
+    document.querySelectorAll('#sideNav [data-sec]').forEach(function(b){
+      var old=b.querySelector('.nav-badge');if(old)old.remove();
+      var m=map[b.dataset.sec];
+      if(m&&m[0]>0){var s=document.createElement('span');s.className='nav-badge '+m[1];s.textContent=m[0];b.appendChild(s)}
+    });
+    document.querySelectorAll('#bottomNav [data-sec]').forEach(function(b){
+      var old=b.querySelector('.cap-badge');if(old)old.remove();
+      var m=map[b.dataset.sec];
+      if(m&&m[0]>0){var s=document.createElement('span');s.className='cap-badge '+(m[1]==='orange'?'orange':'indigo');s.textContent=m[0];b.appendChild(s)}
+    });
+  }catch(e){}
+}
+var _buildNav2=buildNav;
+buildNav=function(){_buildNav2();exactBadges()};
+
+/* --- أسفل الشريط الجانبي: بطاقة نسخة احتياطية بشريط تقدّم + المدير والسنة + تاريخ بالترويسة --- */
+function sideFooter(){
+  try{
+    var foot=document.querySelector('aside .side-foot');if(!foot)return;
+    var card=$('#sideBackup');
+    if(!card){card=document.createElement('div');card.id='sideBackup';card.className='side-backup';
+      foot.insertBefore(card,foot.firstChild)}
+    var saved=!!S.lastBackup;
+    card.innerHTML='<b>💾 النسخة الاحتياطية</b>'
+      +'<div class="bk-bar"><i class="'+(saved?'ok':'warn')+'" style="width:'+(saved?100:18)+'%"></i></div>'
+      +'<div>'+(saved?('آخر نسخة: '+esc(String(S.lastBackup).slice(0,10))):'لم تُحفظ أي نسخة بعد')+'</div>'
+      +'<button data-click="backupDownload()" style="margin-top:8px">تنزيل نسخة الآن</button>';
+    var dir=$('#sideDirector');
+    if(!dir){dir=document.createElement('div');dir.id='sideDirector';dir.className='side-director';foot.appendChild(dir)}
+    dir.innerHTML=(S.settings.principal?('المدير: '+esc(S.settings.principal)):'')
+      +(S.settings.schoolYear?('<br>السنة الدراسية: '+esc(S.settings.schoolYear)):'');
+    var bs=$('#brandSub');
+    if(bs&&!$('#brandDate')){var d=document.createElement('div');d.id='brandDate';d.className='brand-date';
+      bs.parentNode.insertBefore(d,bs.nextSibling)}
+    var bd=$('#brandDate');
+    if(bd)bd.textContent=new Date().toLocaleDateString(isKu()?'ckb':'ar',{weekday:'long',day:'numeric',month:'long'});
+    translateDom(foot);
+  }catch(e){}
+}
+var _render=render;
+render=function(){_render();sideFooter();exactBadges();if(current==='home')homeExtras()};
+
+/* --- الرئيسية: تحية وساعة والآن/التالي، إخفاء الإعداد عند اكتماله، أزرار إصلاح،
+       إعلانات مثبّتة، 5 بطاقات صغيرة، أحداث قادمة، ألوان متناوبة --- */
+function homeExtras(){
+  try{
+    ensureNew();var t=todayStr(),sd=schoolDayIdx(),now=new Date();
+    var nowMin=now.getHours()*60+now.getMinutes();
+    var bento=document.querySelector('.bento');if(!bento||bento.dataset.extras)return;
+    bento.dataset.extras='1';
+    /* تحية + ساعة + الآن/التالي داخل بلاطة الترحيب */
+    var wel=bento.querySelector('.welcome');
+    if(wel){
+      var greet=now.getHours()<12?'صباح الخير':'مساء الخير';
+      var clock=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+      var times=lessonTimes(),lessons=sd>=0?S.timetable.filter(function(x){return x.day===sd})
+        .sort(function(a,b){return a.period-b.period}):[];
+      var nowL=null,nextL=null;
+      lessons.forEach(function(x){var tm=times[x.period-1];if(!tm)return;
+        var s=+tm.start.split(':')[0]*60+ +tm.start.split(':')[1];
+        var e=+tm.end.split(':')[0]*60+ +tm.end.split(':')[1];
+        if(nowMin>=s&&nowMin<e)nowL={x:x,tm:tm};
+        else if(nowMin<s&&!nextL)nextL={x:x,tm:tm}});
+      var line=nowL?('الآن: الحصة '+nowL.x.period+' · '+esc(subjName(nowL.x.subjectId))+' · '+esc(className(nowL.x.classId))+' ('+nowL.tm.start+'–'+nowL.tm.end+')')
+        :nextL?('الحصة القادمة: '+nextL.x.period+' · '+esc(subjName(nextL.x.subjectId))+' · '+esc(className(nextL.x.classId))+' الساعة '+nextL.tm.start)
+        :(sd>=0?'انتهت حصص اليوم':'عطلة نهاية الأسبوع — الأسبوع الدراسي الأحد إلى الخميس');
+      var g=document.createElement('div');
+      g.innerHTML='<div class="greet">'+greet+' 👋 · <span class="clock" dir="ltr">'+clock+'</span></div>'
+        +'<div class="now-next">'+line+'</div>';
+      wel.insertBefore(g,wel.children[1]||null);
+    }
+    /* إخفاء بلاطة الإعداد إذا اكتملت الخطوات السبع */
+    bento.querySelectorAll('.setup-tile h3').forEach(function(h){
+      if(/\(\s*7\s*من\s*7\s*\)/.test(h.textContent))h.closest('.tile').style.display='none'});
+    /* أزرار إصلاح بجانب التنبيهات */
+    var notifs=notifList();
+    var alertTile=bento.querySelector('.alert-tile');
+    if(alertTile&&notifs.length){
+      var rows=alertTile.querySelectorAll('.alert');
+      notifs.slice(0,rows.length).forEach(function(n,i){
+        if(!n.sec||rows[i].querySelector('.fix-btn'))return;
+        var b=document.createElement('button');b.className='btn small gold fix-btn';b.textContent='إصلاح ←';
+        b.setAttribute('data-click',"go('"+n.sec+"')");rows[i].appendChild(b)});
+    }
+    /* بطاقات إضافية قبل بلاطات البينتو الخمس */
+    var anchor=null;
+    bento.querySelectorAll('.tile h3').forEach(function(h){
+      if(!anchor&&h.textContent.trim()==='الجداول المحفوظة')anchor=h.closest('.tile')});
+    var feesTotal=S.fees.charges.reduce(function(a,c){return a+Number(c.amount||0)},0);
+    var feesPaid=S.fees.payments.reduce(function(a,p){return a+Number(p.amount||0)},0);
+    var feesPct=feesTotal?Math.round(feesPaid/feesTotal*100):0;
+    var follow=S.students.filter(function(s){return behaviourPoints(s.id)<0}).length;
+    var coverToday=(S.cover||[]).filter(function(c){return c.date===t}).length;
+    var lateBooks=(S.loans||[]).filter(function(l){return !l.returned&&l.due&&l.due<t}).length;
+    var pending=(S.applicants||[]).filter(function(a){return a.status!=='accepted'}).length;
+    var small='<div class="small-cards">'
+      +(isGov()?'':'<div class="small-card" data-click="go(\'fees\')"><h4>💰 تحصيل الأقساط</h4><div class="big">'+feesPct+'%</div><div class="muted">'+feesPaid.toLocaleString('ar')+' من '+feesTotal.toLocaleString('ar')+'</div></div>')
+      +'<div class="small-card or" data-click="go(\'behaviour\')"><h4>⭐ يحتاجون متابعة</h4><div class="big">'+follow+'</div><div class="muted">طالب بنقاط سلوك سالبة</div></div>'
+      +'<div class="small-card em" data-click="go(\'cover\')"><h4>🔄 احتياط اليوم</h4><div class="big">'+coverToday+'</div><div class="muted">حصة احتياط مسجلة اليوم</div></div>'
+      +'<div class="small-card or" data-click="go(\'library\')"><h4>📖 كتب متأخرة</h4><div class="big">'+lateBooks+'</div><div class="muted">إعارة تجاوزت موعد الإرجاع</div></div>'
+      +'<div class="small-card em" data-click="go(\'admissions\')"><h4>🆕 طلبات قبول</h4><div class="big">'+pending+'</div><div class="muted">طلب قيد الدراسة</div></div>'
+      +'</div>';
+    var pinned=(S.announcements||[]).filter(function(a){return a.pinned});
+    var pinHtml=pinned.length?'<div class="tile half"><h3>📌 إعلانات مثبّتة</h3>'
+      +pinned.slice(0,4).map(function(a){return '<p><b>'+esc(a.title)+'</b> <span class="muted">'+esc(a.date)+'</span>'
+        +(a.body?'<br>'+esc(a.body):'')+'</p>'}).join('')+'</div>':'';
+    var events=(S.events||[]).filter(function(e){return (e.endDate||e.date)>=t})
+      .sort(function(a,b){return a.date<b.date?-1:1}).slice(0,5);
+    var evHtml='<div class="tile half"><h3>🗓️ أحداث قادمة</h3>'
+      +(events.length?events.map(function(e){return '<p>'+esc(e.type)+': <b>'+esc(e.title)+'</b> · '+esc(e.date)
+        +(e.endDate?' ← '+esc(e.endDate):'')+'</p>'}).join('')
+        :'<p class="muted">لا أحداث قادمة في تقويم المدرسة</p>')+'</div>';
+    var holder=document.createElement('div');holder.innerHTML=pinHtml+small+evHtml;
+    while(holder.firstChild)bento.insertBefore(holder.firstChild,anchor);
+    /* ألوان متناوبة نيلي/زمردي/برتقالي لبلاطات البينتو الخمس */
+    var five=['الجداول المحفوظة','توقيت الدروس','جدول التربية','المراقبة اليومية','جدول الامتحانات'];
+    var alts=['alt-indigo','alt-emerald','alt-orange','alt-indigo','alt-emerald'];
+    bento.querySelectorAll('.tile h3').forEach(function(h){
+      var i=five.indexOf(h.textContent.trim());
+      if(i>=0)h.closest('.tile').classList.add(alts[i])});
+    translateDom(bento);
+  }catch(e){if(window.console)console.error(e)}
+}
+
+/* --- حذف بخطوتين: حذف ← حذف نهائي؟ + إلغاء (بدون نافذة متصفح) --- */
+var armedUntil=0;
+var _confirmT=confirmT;
+confirmT=function(msg){
+  if(Date.now()<armedUntil&&/حذف/.test(String(msg)))return true;
+  return _confirmT(msg);
+};
+document.addEventListener('click',function(ev){
+  var btn=ev.target&&ev.target.closest?ev.target.closest('button.btn.danger,button[data-del]'):null;
+  if(!btn)return;
+  var label=(btn.textContent||'').trim();
+  var isDel=btn.hasAttribute('data-del')||/^حذف/.test(label);
+  if(!isDel)return;
+  if(btn.dataset.armed==='1'){armedUntil=Date.now()+1500;return} /* الضغطة الثانية تنفّذ */
+  ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+  document.querySelectorAll('button.btn.danger.armed').forEach(function(b){disarm(b)});
+  btn.dataset.armed='1';btn.dataset.orig=btn.innerHTML;
+  btn.classList.add('armed');btn.textContent='حذف نهائي؟';
+  var cancel=document.createElement('button');
+  cancel.type='button';cancel.className='del-cancel';cancel.textContent='إلغاء';
+  cancel.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();disarm(btn)});
+  btn.parentNode.insertBefore(cancel,btn.nextSibling);
+  btn._cancel=cancel;
+  btn._timer=setTimeout(function(){disarm(btn)},6000);
+},true);
+function disarm(btn){
+  if(!btn||btn.dataset.armed!=='1')return;
+  btn.dataset.armed='';btn.classList.remove('armed');
+  if(btn.dataset.orig)btn.innerHTML=btn.dataset.orig;
+  if(btn._cancel)btn._cancel.remove();
+  if(btn._timer)clearTimeout(btn._timer);
+}
+try{buildNav();render()}catch(e){if(window.console)console.error(e)}
+})();
+</script>
 </body>
 </html>
