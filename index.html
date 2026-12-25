@@ -3333,5 +3333,304 @@ function setPrintZoom(f){printZoom=Math.min(3,Math.max(.4,printZoom*f));applyPri
 function fitPrintZoom(){printZoom=1;applyPrintScale()}
 
 </script>
+<!-- ===== مطابقة الأساسي قسماً قسماً 2026-12-26 (مرجع فحص الأساسي) ===== -->
+<style>
+:root{--bg:#EEF2FF;--surface:#FFFFFF;--surface2:#E3E9FD;--ink:#1E1B4B;--muted:#4B4F73;--line:#D3DAF6;
+--indigo:#4F46E5;--indigo-deep:#312E81;--indigo-soft:#E0E7FF;--emerald:#065F46;--emerald-soft:#D9F5E5;
+--orange:#EA580C;--orange-soft:#FFF3EA;--sun:#F97316;--danger:#B3261E;--paper:#EEF2FF;--card:#FFFFFF;
+--green-950:#1E1B4B;--green-900:#312E81;--green-800:#4F46E5;--green-700:#4338CA;--green-100:#E0E7FF;
+--gold:#F97316;--gold-dark:#EA580C;--gold-soft:#FFF3EA;--th-bg:#E0E7FF;--input-bg:#fff;--input-line:#D3DAF6;
+--radius:18px;--shadow:0 10px 30px -18px rgba(49,46,129,.45)}
+html[data-theme="dark"]{--bg:#10112B;--paper:#10112B;--surface:#1B1D42;--card:#1B1D42;--ink:#EEF0FF;--muted:#B9BCE0;
+--line:#33366B;--indigo:#818CF8;--emerald:#34D399;--orange:#FB923C;--th-bg:#26285A;--input-bg:#15173A;--input-line:#33366B}
+body{font-size:16px;line-height:1.625;background:
+ radial-gradient(900px 520px at 100% 0,rgba(99,102,241,.22),transparent 60%),
+ radial-gradient(800px 520px at 0 20%,rgba(16,185,129,.18),transparent 60%),
+ radial-gradient(700px 500px at 50% 60%,rgba(249,115,22,.12),transparent 60%),var(--bg)}
+html[lang="ckb"] body{font-size:15px}
+main{max-width:1280px;padding:12px 28px 40px}
+@media(max-width:1023px){main{padding:12px 12px 112px}}
+.card,.tbl-wrap,.modal{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);backdrop-filter:none}
+.card{padding:20px}
+h2.sec{font-size:21px;color:var(--ink)}h3{font-size:17px;color:var(--ink)}
+.btn{background:linear-gradient(180deg,rgba(99,102,241,.95),rgba(79,70,229,.93));color:#fff;border:0;border-radius:10px;
+ min-height:44px;padding:8px 16px;font-size:14px;font-weight:700;box-shadow:0 8px 18px -10px rgba(79,70,229,.8);transition:transform .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn:active{transform:scale(.98)}
+.btn.gold{background:linear-gradient(180deg,#FB923C,#EA580C);color:#431407}
+.btn.ghost{background:var(--surface);color:var(--indigo-deep);border:1px solid var(--line);min-height:40px;box-shadow:none}
+html[data-theme="dark"] .btn.ghost{color:#EEF0FF}
+.btn.danger{background:transparent;color:var(--danger);border:0;box-shadow:none}
+.btn.small{min-height:34px;padding:4px 12px}
+th{background:#E0E7FF;color:#312E81;text-align:right}
+html[data-theme="dark"] th{background:#26285A;color:#C7D2FE}
+tbody tr:nth-child(even) td{background:rgba(99,102,241,.05)}
+input[type=text],input[type=number],input[type=date],input[type=tel],input[type=time],input[type=search],select,textarea{
+ border-radius:10px;min-height:44px;border:1px solid var(--input-line);background:var(--input-bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--indigo-soft);border-color:var(--indigo)}
+.chip{background:var(--indigo-soft);color:var(--indigo-deep)}
+/* الشريط الجانبي الزجاجي العائم */
+@media(min-width:1024px){
+ #app{gap:0}
+ aside{width:76px;flex:0 0 100px;margin:12px 12px 12px 0;height:calc(100vh - 24px);top:12px;border-radius:26px;
+  background:linear-gradient(165deg,rgba(99,102,241,.66),rgba(49,46,129,.78) 52%,rgba(4,120,87,.62));
+  backdrop-filter:blur(22px) saturate(175%);border:1px solid rgba(255,255,255,.38);
+  box-shadow:0 24px 50px -20px rgba(49,46,129,.65);transition:width .45s cubic-bezier(.22,1,.36,1),flex-basis .45s cubic-bezier(.22,1,.36,1);overflow-x:hidden;z-index:40}
+ aside:hover,aside:focus-within,body.sidebar-pinned aside{width:288px;flex-basis:312px}
+}
+aside nav .grp{color:#C7D2FE;font-size:11px;font-weight:800;padding:14px 12px 5px;display:flex;align-items:center;gap:8px}
+aside nav .grp:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.15)}
+aside nav button{min-height:44px;border-radius:14px;color:#EEF0FF;padding:3px 8px;font-size:14px;position:relative;transition:background .15s,transform .15s}
+aside nav button:hover{background:rgba(255,255,255,.13);transform:translateX(-2px)}
+aside nav button .ico{flex:0 0 38px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+ border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#C7D2FE;font-size:17px}
+aside nav button.active{background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.14));
+ border:1px solid rgba(255,255,255,.48);color:#fff;font-weight:800;box-shadow:none}
+aside nav button.active:before{content:"";position:absolute;inset-inline-start:0;top:8px;bottom:8px;width:3.5px;
+ border-radius:99px;background:var(--sun);box-shadow:0 0 10px var(--sun)}
+aside nav button.active .ico{background:linear-gradient(180deg,#FB923C,#EA580C);color:#fff;box-shadow:0 8px 16px -8px rgba(234,88,12,.9)}
+.nav-badge{background:var(--sun);color:#fff}.nav-badge.red{background:#DC2626}
+.brand{border-bottom:1px solid rgba(255,255,255,.15)}
+.brand .sun{flex-basis:44px;width:44px;height:44px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:13px;padding:6px}
+.brand h1{color:#fff;font-size:17px}.brand p{color:#C7D2FE}
+.side-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 14px;padding:10px;border-radius:14px;
+ background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);text-align:center;color:#fff}
+.side-stats b{display:block;font-size:17px}.side-stats span{font-size:11px;color:#C7D2FE}
+.side-type{display:inline-block;border:1px solid var(--sun);color:#FDBA74;border-radius:99px;padding:0 10px;font-size:11.5px;font-weight:800;margin-top:4px}
+/* الترويسة الثابتة + بطاقة اللغة */
+.topbar{display:flex;position:sticky;top:0;z-index:45;align-items:center;gap:12px;padding:12px 4px;margin-bottom:12px;
+ background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);border-radius:0;color:var(--ink)}
+.topbar .sun{display:none}
+.topbar .hdr-title{font-size:19px;font-weight:800;line-height:1.3}
+.topbar .hdr-sub{font-size:12.5px;color:var(--muted)}
+.topbar .hdr-actions{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.hdr-btn{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+ padding:6px 14px;font-weight:700;cursor:pointer;position:relative;font-size:14px}
+.hdr-btn.tv-btn{background:linear-gradient(180deg,rgba(251,146,60,.9),rgba(234,88,12,.9));color:#431407;border-color:transparent}
+.hdr-btn .cnt{position:absolute;top:-6px;inset-inline-start:-6px;background:#DC2626;color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:0 7px}
+.save-badge{background:var(--indigo-soft);color:var(--indigo-deep);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:800}
+#menuBtn{display:none;background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px;min-height:40px}
+@media(max-width:1023px){#menuBtn{display:block}.save-badge{display:none}.hdr-btn .lbl-t{display:none}
+ aside{position:fixed;top:0;right:0;width:308px;max-width:88vw;z-index:70;transform:translateX(105%);transition:transform .3s;
+  background:linear-gradient(165deg,rgba(99,102,241,.88),rgba(49,46,129,.92) 52%,rgba(4,120,87,.88));backdrop-filter:blur(22px) saturate(175%)}
+ aside.open{transform:translateX(0)}
+ .drawer-bg.open{display:block;background:rgba(30,27,75,.45);backdrop-filter:blur(4px)}
+ aside .brand-txt,aside nav .grp,aside nav .lbl,aside .side-foot .foot-txt,aside nav .nav-badge{opacity:1!important;pointer-events:auto!important}
+}
+.lang-card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);
+ border-radius:14px;padding:12px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+.lang-card .sun-disc{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#FDBA74,#F97316)}
+.lang-card b{font-size:15px}.lang-card small{display:block;color:var(--muted);font-size:12.5px}
+.lang-card .lang-switch{margin-inline-start:auto;display:flex;gap:4px;padding:4px;border-radius:11px;
+ background:rgba(99,102,241,.10);border:1px solid var(--line)}
+.lang-card .lang-switch button{border:0;background:transparent;color:var(--muted);border-radius:8px;padding:6px 16px;font-weight:800;cursor:pointer;min-height:36px}
+.lang-card .lang-switch button.on{background:linear-gradient(180deg,rgba(99,102,241,.95),rgba(79,70,229,.93));color:#fff;box-shadow:0 6px 14px -8px rgba(79,70,229,.9)}
+.backup-banner{display:flex;align-items:center;gap:12px;background:var(--orange-soft);border:1px solid var(--sun);
+ border-radius:16px;padding:12px 16px;margin-bottom:12px;font-size:14px}
+.backup-banner .btn{margin-inline-start:auto}
+#bellBtn,#teacherBtn{display:none!important}
+/* كبسولة الهاتف */
+@media(max-width:1023px){
+ .bottom-nav{display:flex;position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));right:12px;left:12px;
+  max-width:448px;margin:0 auto;height:64px;border-radius:999px;padding:6px;z-index:50;
+  background:linear-gradient(180deg,rgba(255,255,255,.84),rgba(255,255,255,.56));
+  backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 18px 38px -16px rgba(49,46,129,.55);align-items:flex-end}
+ .bottom-nav button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;
+  background:none!important;box-shadow:none!important;transform:none!important;color:#4B4F73;font-size:10.5px;padding:2px 0 3px;border:0;cursor:pointer}
+ .bottom-nav .disc{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-size:18px;transition:transform .48s cubic-bezier(.34,1.4,.64,1),box-shadow .3s}
+ .bottom-nav button.active{color:var(--indigo);font-weight:800}
+ .bottom-nav button.active .disc{width:52px;height:52px;background:linear-gradient(135deg,#818CF8,#4F46E5 55%,#047857);color:#fff;
+  box-shadow:0 0 0 3px #fff,0 0 0 5px var(--sun),0 14px 24px -10px rgba(79,70,229,.8);transform:translateY(-17px)}
+ .bottom-nav .cap-badge{position:absolute;top:-4px;inset-inline-end:calc(50% - 28px);background:var(--sun);color:#fff;
+  border-radius:99px;font-size:10.5px;font-weight:800;padding:0 6px;z-index:2}
+}
+/* بينتو الرئيسية */
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:1024px){.bento{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1280px){.bento{grid-template-columns:repeat(6,1fr)}}
+.bento .tile{border-radius:18px;padding:18px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.bento .wide{grid-column:span 2}.bento .half{grid-column:span 2}.bento .third{grid-column:span 1}
+@media(min-width:1280px){.bento .wide{grid-column:span 4}.bento .half{grid-column:span 3}.bento .third{grid-column:span 2}}
+.bento .welcome{background:radial-gradient(420px 220px at 0 0,rgba(249,115,22,.35),transparent 60%),
+ linear-gradient(120deg,#312E81,#4F46E5 55%,#047857);color:#fff;border:0}
+.bento .tv-tile{background:linear-gradient(120deg,#312E81,#047857);color:#fff;border:2px solid var(--sun);cursor:pointer}
+.bento .setup-tile{background:var(--indigo-soft)}.bento .alert-tile{background:var(--orange-soft)}
+.bento .big{font-size:25px;font-weight:800;line-height:1.3}
+.welcome-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0;padding:12px;border-radius:14px;
+ background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);text-align:center}
+.welcome-stats b{display:block;font-size:21px}.welcome-stats span{font-size:12px;color:#E0E7FF}
+.quick-row{display:flex;flex-wrap:wrap;gap:8px}
+.quick-row .btn.glassy{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.quick-row .btn.white{background:#fff;color:var(--indigo-deep);box-shadow:none}
+.progress{height:8px;border-radius:99px;background:rgba(79,70,229,.15);overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:var(--indigo);border-radius:99px}
+.lesson-row{display:flex;gap:10px;align-items:center;background:rgba(99,102,241,.06);border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:14px}
+.lesson-row.now{background:var(--orange-soft);outline:2px solid var(--sun)}
+.glass-tabs button{border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);min-height:40px;padding:6px 16px;font-weight:700;cursor:pointer}
+.glass-tabs button.active{background:linear-gradient(180deg,rgba(99,102,241,.95),rgba(79,70,229,.93));color:#fff;border-color:#A5B4FC;box-shadow:0 0 0 2px var(--indigo-soft),0 8px 18px -10px rgba(79,70,229,.9)}
+
+.topbar{background:rgba(238,242,255,.92)!important;backdrop-filter:blur(14px)}
+html[data-theme="dark"] .topbar{background:rgba(16,17,43,.92)!important}
+.topbar button{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px!important;padding:6px 14px}
+.topbar .hdr-btn.tv-btn{background:linear-gradient(180deg,rgba(251,146,60,.9),rgba(234,88,12,.9))!important;color:#431407!important;border-color:transparent!important}
+#menuBtn{width:44px;height:40px;flex:0 0 44px;padding:0!important;font-size:17px}
+.lang-card .lang-switch{flex:0 0 auto}.lang-card .lang-switch button{white-space:nowrap}
+@media(min-width:1024px){.side-stats{opacity:0;transition:opacity .18s}
+ aside:hover .side-stats,aside:focus-within .side-stats,body.sidebar-pinned .side-stats{opacity:1}}
+@media print{.topbar,.lang-card,.backup-banner,.bottom-nav,aside{display:none!important}main{padding:0}}
+</style>
+<script>
+(function(){
+/* ترتيب الأقسام حرفياً كما في الأساسي: 31 قسماً في 4 مجموعات + الرئيسية */
+var EXACT_NAV=[
+ ['home','🏠','الرئيسية'],
+ ['grp','إدارة الجداول'],
+ ['timetable','🗓️','الجدول الأسبوعي'],['examSchedule','📅','جدول الامتحانات'],
+ ['invigilators','👁️','توزيع مراقبي الامتحانات'],['homework','✏️','الواجبات'],
+ ['supervision','🧭','المراقبة اليومية'],['cover','🔄','حصص الاحتياط'],
+ ['calendar','🗓️','تقويم المدرسة'],['timing','⏰','توقيت الدروس'],
+ ['grp','الطلاب وأولياء الأمور'],
+ ['students','🎒','الطلاب'],['attendance','✅','حضور وغياب الطلاب'],
+ ['parents','👨‍👩‍👧','أولياء الأمور'],['portal','👪','بوابة ولي الأمر'],
+ ['behaviour','⭐','السلوك والصحة'],['admissions','🆕','القبول والتسجيل'],
+ ['promotion','🎓','الترحيل والتخرج'],
+ ['grp','الكادر والمدرسة'],
+ ['teachers','👩‍🏫','الكادر التعليمي'],['staffAttendance','🧑‍💼','حضور وغياب الكادر'],
+ ['workload','⚖️','توزيع النصاب'],['classes','🏫','الصفوف والشعب'],
+ ['subjects','📚','المواد الدراسية'],['fees','💰','الأقساط والرسوم'],
+ ['announcements','📣','الإعلانات'],['library','📖','المكتبة'],['transport','🚌','النقل المدرسي'],
+ ['grp','التقارير والإدارة'],
+ ['analytics','📈','التحليلات والمتابعة'],['archive','🗄️','الأرشيف'],
+ ['reports','📊','التقارير والنسخ الاحتياطي'],['audit','🗂️','الإدارية'],
+ ['subscription','💳','الاشتراك'],['settings','⚙️','الإعدادات']];
+NAV.length=0;EXACT_NAV.forEach(function(x){NAV.push(x)});
+BOTTOM.length=0;
+[['home','🏠','الرئيسية'],['timetable','🗓️','الجدول'],['attendance','✅','الحضور'],['examSchedule','📝','الامتحانات']]
+ .forEach(function(x){BOTTOM.push(x)});
+/* كبسولة: الامتحانات = جدول الامتحانات، والمزيد يحمل أيقونة القسم الحالي */
+var _buildNav=buildNav;
+buildNav=function(){
+  var bd=navBadges();
+  $('#sideNav').innerHTML=NAV.filter(function(s){return !(isGov()&&s[0]==='fees')}).map(function(s){
+    return s[0]==='grp'?'<div class="grp">'+s[1]+'</div>'
+    :'<button data-sec="'+s[0]+'" data-click="go(\''+s[0]+'\')" title="'+s[2]+'"><span class="ico">'+s[1]+'</span><span class="lbl">'+s[2]+'</span>'
+      +(bd[s[0]]>0?'<span class="nav-badge'+(s[0]==='attendance'?'':'')+'">'+bd[s[0]]+'</span>':'')+'</button>'}).join('');
+  var capSecs=['home','timetable','attendance','examSchedule'];
+  var cur=EXACT_NAV.filter(function(s){return s[0]===current})[0];
+  var moreIco=capSecs.indexOf(current)<0&&cur?cur[1]:'☰';
+  $('#bottomNav').innerHTML=BOTTOM.map(function(s){
+    return '<button data-sec="'+s[0]+'" data-click="go(\''+s[0]+'\')">'
+      +(bd[s[0]]>0?'<span class="cap-badge">'+bd[s[0]]+'</span>':'')
+      +'<span class="disc">'+s[1]+'</span><span>'+s[2]+'</span></button>'}).join('')
+    +'<button data-sec="more" data-click="openDrawer()"><span class="disc">'+moreIco+'</span><span>المزيد</span></button>';
+  document.querySelectorAll('#sideNav [data-sec]').forEach(function(b){b.classList.toggle('active',b.dataset.sec===current)});
+  document.querySelectorAll('#bottomNav [data-sec]').forEach(function(b){
+    b.classList.toggle('active',b.dataset.sec===current||(b.dataset.sec==='more'&&capSecs.indexOf(current)<0))});
+  translateDom($('#sideNav'));translateDom($('#bottomNav'));
+  updateShell();
+};
+function secLabel(sec){var s=EXACT_NAV.filter(function(x){return x[0]===sec})[0];return s?s[2]:(sec==='tv'?'عرض التلفزيون':sec==='search'?'بحث شامل':sec==='exams'?'جدول الامتحانات':'الرئيسية')}
+function updateShell(){
+  try{
+    var name=(S&&S.settings&&S.settings.schoolName)||'مدرستي';
+    var bn=$('#brandName');if(bn)bn.textContent=name;
+    var bs=$('#brandSub');if(bs)bs.innerHTML='<span class="side-type">'+schoolTypeLabel()+'</span>';
+    var stats=$('#sideStats');
+    if(!stats){stats=document.createElement('div');stats.id='sideStats';stats.className='side-stats';
+      var nav=$('#sideNav');if(nav&&nav.parentNode)nav.parentNode.insertBefore(stats,nav)}
+    stats.innerHTML='<div><b>'+S.teachers.length+'</b><span>معلم</span></div><div><b>'+S.classes.length+'</b><span>شعبة</span></div><div><b>'+S.students.length+'</b><span>طالب</span></div>';
+    var ht=$('#hdrTitle'),hs=$('#hdrSub');
+    if(ht)ht.textContent=current==='home'?name:secLabel(current);
+    if(hs)hs.textContent=new Date().toLocaleDateString(isKu()?'ckb':'ar',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+      +(current==='home'?' · الأسبوع الدراسي: الأحد – الخميس':' · '+name);
+    var nb=$('#hdrBellCnt');if(nb){var n=notifList().length;nb.textContent=n;nb.style.display=n?'':'none'}
+    var mb=$('#menuBtn');if(mb)mb.textContent='☰';var bb=$('#backupBanner');if(bb)bb.style.display=S.lastBackup?'none':'flex';
+    translateDom(document.querySelector('.topbar'));translateDom(document.querySelector('.lang-card'));
+  }catch(e){}
+}
+/* ترويسة + بطاقة لغة + تنبيه نسخة، كما في الأساسي */
+(function shell(){
+  var tb=document.querySelector('.topbar');if(!tb)return;
+  tb.innerHTML='<button id="menuBtn" data-click="openDrawer()" aria-label="القائمة">☰</button>'
+    +'<div><div class="hdr-title" id="hdrTitle">مدرستي</div><div class="hdr-sub" id="hdrSub"></div></div>'
+    +'<div class="hdr-actions">'
+    +'<button class="hdr-btn" data-click="openNotifs()" title="الإشعارات">🔔<span class="cnt" id="hdrBellCnt" style="display:none">0</span></button>'
+    +'<button class="hdr-btn tv-btn" data-click="go(\'tv\')">📺 <span class="lbl-t">عرض التلفزيون</span></button>'
+    +'<button class="hdr-btn" data-click="go(\'search\')">🔎 <span class="lbl-t">بحث شامل</span></button>'
+    +'<span class="save-badge">✓ يُحفظ تلقائياً</span></div>';
+  var main=document.querySelector('main'),holder=$('#main');
+  var lang=document.createElement('div');lang.className='lang-card';
+  lang.innerHTML='<span class="sun-disc"></span><div><b>لغة النظام</b><small>الواجهة والمطبوعات كلها، والأسماء المدخلة تبقى كما هي</small></div>'
+    +'<span class="lang-switch"><button data-click="setLang(\'ar\')" data-lang-btn="ar">عربي</button>'
+    +'<button data-click="setLang(\'ku\')" data-lang-btn="ku">کوردی بادینی</button></span>';
+  main.insertBefore(lang,holder);
+  var bb=document.createElement('div');bb.className='backup-banner';bb.id='backupBanner';bb.style.display='none';
+  bb.innerHTML='<span>⚠ لم تُحفظ أي نسخة احتياطية بعد.</span><button class="btn" data-click="backupDownload()">تنزيل نسخة الآن</button>';
+  main.insertBefore(bb,holder);
+})();
+/* الرئيسية بينتو كما في الأساسي */
+vHomeBento=function(){ensureNew();var t=todayStr(),sd=schoolDayIdx();
+  var absent=Object.values(S.attendance[t]||{}).filter(function(a){return a.status==='absent'}).length;
+  var notifs=notifList();
+  var steps=[[S.teachers.length>0,'إدخال الكادر التعليمي','teachers'],
+    [S.classes.length>0&&S.subjects.length>0,'الصفوف والمواد','classes'],
+    [S.timetable.length>0,'توليد الجدول الأسبوعي','timetable'],
+    [S.students.length>0,'إدخال الطلاب وولي الأمر','students'],
+    [S.subjects.length>0,'المواد وحصصها','subjects'],
+    [!!(S.supervision[t]&&Object.keys(S.supervision[t]).length),'مراقبة اليوم','supervision'],
+    [!!S.lastBackup,'تنزيل نسخة احتياطية','reports']];
+  var done=steps.filter(function(s){return s[0]}).length;
+  var lessons=sd>=0?S.timetable.filter(function(x){return x.day===sd}).sort(function(a,b){return a.period-b.period}):[];
+  var times=lessonTimes(),now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
+  var upcoming=S.exams.filter(function(e){return e.date>=t}).sort(function(a,b){return a.date<b.date?-1:1}).slice(0,4);
+  var invTotal=0;Object.values(S.inv.assignments||{}).forEach(function(d){invTotal+=Object.values(d).filter(Boolean).length});
+  $('#main').innerHTML='<div class="bento">'
+  +'<div class="tile wide welcome"><div>'+(sd>=0?DAYS[sd]:'عطلة نهاية الأسبوع')+' · '+t+'</div>'
+  +'<div class="big">'+esc(S.settings.schoolName)+' — '+(sd>=0?'يوم دراسي':'عطلة')+'</div>'
+  +'<div class="welcome-stats"><div><b>'+S.teachers.length+'</b><span>معلم</span></div><div><b>'+S.classes.length+'</b><span>شعبة</span></div>'
+  +'<div><b>'+S.students.length+'</b><span>طالب</span></div><div><b>'+S.subjects.length+'</b><span>مادة</span></div></div>'
+  +'<div class="quick-row"><button class="btn gold" data-click="go(\'timetable\')">⚡ توليد الجدول تلقائياً</button>'
+  +'<button class="btn white" data-click="go(\'attendance\')">حضور وغياب الطلاب</button>'
+  +'<button class="btn glassy" data-click="go(\'parents\')">أولياء الأمور</button>'
+  +'<button class="btn glassy" data-click="go(\'staffAttendance\')">حضور الكادر</button>'
+  +'<button class="btn glassy" data-click="go(\'supervision\')">مناوبة مراقبة</button>'
+  +'<button class="btn glassy" data-click="go(\'examSchedule\')">إضافة امتحان</button>'
+  +'<button class="btn glassy" data-click="go(\'homework\')">الواجبات</button>'
+  +(isGov()?'':'<button class="btn glassy" data-click="go(\'fees\')">الأقساط</button>')
+  +'<button class="btn glassy" data-click="go(\'announcements\')">إعلان جديد</button>'
+  +'<button class="btn gold" data-click="copyDaySummary()">نسخ ملخص اليوم</button></div></div>'
+  +'<div class="tile third tv-tile" data-click="go(\'tv\')"><div class="big">📺 عرض التلفزيون</div>'
+  +'<p>جدول اليوم وعدّاد الجرس ومراقبو الساحة والإعلانات على شاشة المدرسة ←</p></div>'
+  +'<div class="tile half setup-tile"><h3>إعداد المدرسة ('+done+' من 7)</h3>'
+  +'<div class="progress"><i style="width:'+Math.round(done/7*100)+'%"></i></div>'
+  +steps.map(function(s,i){return '<div class="check-item'+(s[0]?' done':'')+'"><span class="mark">'+(s[0]?'✓':(i+1))+'</span><span>'+s[1]
+    +(s[0]?'':' — <a href="#" data-click="go(\''+s[2]+'\');return false">ابدأ ←</a>')+'</span></div>'}).join('')+'</div>'
+  +'<div class="tile half alert-tile"><h3>تنبيهات تحتاج انتباهك</h3>'
+  +(notifs.length?notifs.slice(0,6).map(function(n){return '<div class="alert">'+n.icon+' '+esc(n.txt)+'</div>'}).join('')
+    :'<div class="alert good">✓ كل شيء مرتب، لا تنبيهات اليوم.</div>')+'</div>'
+  +'<div class="tile third" data-click="go(\'timetable\')"><h3>الجداول المحفوظة</h3><div class="big">'+S.timetable.length+'</div><div class="muted">حصة في الجدول الأسبوعي</div><b style="color:var(--orange)">فتح ←</b></div>'
+  +'<div class="tile third" data-click="go(\'timing\')"><h3>توقيت الدروس</h3><div class="big">'+(S.settings.shifts&&S.settings.shifts.enabled?'دوامان':'دوام واحد')+'</div><div class="muted">6 حصص · المسائي 12:30</div><b style="color:var(--orange)">فتح ←</b></div>'
+  +'<div class="tile third" data-click="go(\'calendar\')"><h3>جدول التربية</h3><div class="big">'+(S.events?S.events.length:0)+'</div><div class="muted">حدث في تقويم المدرسة</div><b style="color:var(--orange)">فتح ←</b></div>'
+  +'<div class="tile third" data-click="go(\'supervision\')"><h3>المراقبة اليومية</h3><div class="big">'+Object.keys(S.supervision[t]||{}).length+'</div><div class="muted">مناوبة اليوم</div><b style="color:var(--orange)">فتح ←</b></div>'
+  +'<div class="tile third" data-click="go(\'examSchedule\')"><h3>جدول الامتحانات</h3><div class="big">'+upcoming.length+'</div><div class="muted">امتحان قادم · '+invTotal+' توزيع مراقبين</div><b style="color:var(--orange)">فتح ←</b></div>'
+  +'<div class="tile wide"><h3>حصص اليوم</h3>'
+  +(lessons.length?lessons.slice(0,12).map(function(x){var tm=times[x.period-1]||{};
+      var isNow=tm.start&&nowMin>=tm.start.split(':')[0]*60+ +tm.start.split(':')[1]&&nowMin<tm.end.split(':')[0]*60+ +tm.end.split(':')[1];
+      return '<div class="lesson-row'+(isNow?' now':'')+'"><span class="chip">الحصة '+x.period+'</span><b>'+esc(subjName(x.subjectId))+'</b>'
+      +'<span class="muted">'+esc(className(x.classId))+'</span>'+(isNow?'<span class="chip gold">الآن</span>':'')
+      +'<span class="muted" dir="ltr" style="margin-inline-start:auto">'+(tm.start||'')+'–'+(tm.end||'')+'</span></div>'}).join('')
+    :'<div class="empty">لا حصص اليوم</div>')+'</div>'
+  +'<div class="tile third" style="background:var(--emerald-soft)"><h3>حضور الطلاب اليوم</h3><div class="big">'+absent+'</div><div class="muted">غائب اليوم</div></div>'
+  +'<div class="tile third"><h3>مراقبة اليوم</h3><div class="big">'+Object.keys(S.supervision[t]||{}).length+'</div><div class="muted">مناوب مسجل</div></div>'
+  +'<div class="tile third" style="background:var(--indigo-soft)"><h3>حضور الكادر اليوم</h3><div class="big">'+Object.keys(S.staffAttendance&&S.staffAttendance[t]||{}).length+'</div><div class="muted">مسجل اليوم</div></div>'
+  +'<div class="tile third" style="background:var(--orange-soft)"><h3>الامتحانات القادمة</h3>'
+  +(upcoming.length?upcoming.map(function(e){return '<p>📝 '+esc(e.type)+' · '+esc(subjName(e.subjectId))+' · <b>'+esc(e.date)+'</b></p>'}).join(''):'<p class="muted">لا امتحانات قادمة</p>')+'</div>'
+  +'</div>';
+};
+if(typeof buildViews==='function'){var _bv=buildViews;buildViews=function(){var v=_bv();v.home=vHomeBento;return v};VIEWS=null}
+try{buildNav();if(typeof render==='function')render()}catch(e){if(window.console)console.error(e)}
+})();
+</script>
 </body>
 </html>
