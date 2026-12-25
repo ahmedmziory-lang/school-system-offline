@@ -1,0 +1,98 @@
+{
+ "settings": {
+  "schoolName": "مدرستي",
+  "lessonStart": "08:00",
+  "lessonMins": 40,
+  "breakMins": 10,
+  "longBreakAfter": 3,
+  "longBreakMins": 20,
+  "periodsPerDay": 6
+ },
+ "teachers": [],
+ "classes": [
+  {
+   "id": "c1",
+   "name": "الأول",
+   "section": "أ"
+  },
+  {
+   "id": "c2",
+   "name": "الثاني",
+   "section": "أ"
+  },
+  {
+   "id": "c3",
+   "name": "الثالث",
+   "section": "أ"
+  },
+  {
+   "id": "c4",
+   "name": "الرابع",
+   "section": "أ"
+  },
+  {
+   "id": "c5",
+   "name": "الخامس",
+   "section": "أ"
+  },
+  {
+   "id": "c6",
+   "name": "السادس",
+   "section": "أ"
+  }
+ ],
+ "subjects": [
+  {
+   "id": "s1",
+   "name": "اللغة العربية",
+   "lessons": 5
+  },
+  {
+   "id": "s2",
+   "name": "الرياضيات",
+   "lessons": 5
+  },
+  {
+   "id": "s3",
+   "name": "اللغة الإنكليزية",
+   "lessons": 3
+  },
+  {
+   "id": "s4",
+   "name": "العلوم",
+   "lessons": 3
+  },
+  {
+   "id": "s5",
+   "name": "الاجتماعيات",
+   "lessons": 2
+  },
+  {
+   "id": "s6",
+   "name": "التربية الإسلامية",
+   "lessons": 2
+  },
+  {
+   "id": "s7",
+   "name": "التربية الرياضية",
+   "lessons": 1
+  },
+  {
+   "id": "s8",
+   "name": "التربية الفنية",
+   "lessons": 1
+  }
+ ],
+ "students": [],
+ "parents": [],
+ "timetable": [],
+ "attendance": {},
+ "homework": [],
+ "exams": [],
+ "fees": {
+  "charges": [],
+  "payments": []
+ },
+ "receiptSeq": 0,
+ "lastBackup": null
+}
