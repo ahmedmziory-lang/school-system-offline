@@ -9089,5 +9089,175 @@ ensureGaps();VIEWS=null;
 try{render()}catch(e){if(window.console)console.error(e)}
 </script>
 
+<!-- ===== Glassy Dashboard V20 Clay — شاشة فقط: طبقة أسلوب أخيرة، بلا أي تغيير في المنطق أو الطباعة أو السجلات أو شاشات TV ===== -->
+<style>
+@media screen{
+ :root{
+  --clay-surface:linear-gradient(145deg,rgba(255,255,255,.88),rgba(238,242,255,.64) 58%,rgba(236,253,245,.58));
+  --clay-surface-soft:linear-gradient(145deg,rgba(255,255,255,.72),rgba(224,231,255,.5));
+  --clay-border:rgba(255,255,255,.9);
+  --clay-shadow:inset 2px 2px 6px rgba(255,255,255,.95),inset -7px -9px 16px rgba(79,70,229,.1),16px 20px 36px -20px rgba(49,46,129,.5),5px 8px 16px -10px rgba(5,150,105,.3);
+  --clay-shadow-sm:inset 1.5px 1.5px 4px rgba(255,255,255,.95),inset -4px -5px 10px rgba(79,70,229,.1),9px 12px 22px -14px rgba(49,46,129,.48);
+  --clay-well:inset 3px 3px 8px rgba(49,46,129,.14),inset -3px -3px 8px rgba(255,255,255,.9);
+ }
+ html[data-theme="dark"]{
+  --clay-surface:linear-gradient(145deg,rgba(49,46,129,.62),rgba(27,29,66,.72) 58%,rgba(6,78,59,.5));
+  --clay-surface-soft:linear-gradient(145deg,rgba(38,40,90,.78),rgba(27,29,66,.62));
+  --clay-border:rgba(255,255,255,.18);
+  --clay-shadow:inset 2px 2px 6px rgba(255,255,255,.16),inset -7px -9px 16px rgba(0,0,0,.32),16px 20px 36px -18px rgba(0,0,0,.72),5px 8px 16px -10px rgba(79,70,229,.45);
+  --clay-shadow-sm:inset 1.5px 1.5px 4px rgba(255,255,255,.14),inset -4px -5px 10px rgba(0,0,0,.3),9px 12px 22px -14px rgba(0,0,0,.68);
+  --clay-well:inset 3px 3px 8px rgba(0,0,0,.42),inset -3px -3px 8px rgba(255,255,255,.08);
+ }
+ body{font-family:"Noto Naskh Arabic","Noto Naskh",serif;
+  background:
+   radial-gradient(760px 460px at 102% -4%,rgba(99,102,241,.34),transparent 62%),
+   radial-gradient(680px 460px at -6% 16%,rgba(16,185,129,.27),transparent 62%),
+   radial-gradient(620px 420px at 52% 108%,rgba(249,115,22,.22),transparent 64%),
+   linear-gradient(155deg,#E0E7FF 0%,#EEF2FF 38%,#ECFDF5 72%,#FFF7ED 100%)}
+ html[data-theme="dark"] body{background:
+   radial-gradient(760px 460px at 102% -4%,rgba(99,102,241,.4),transparent 62%),
+   radial-gradient(680px 460px at -6% 16%,rgba(5,150,105,.3),transparent 62%),
+   radial-gradient(620px 420px at 52% 108%,rgba(249,115,22,.2),transparent 64%),
+   linear-gradient(155deg,#17173D 0%,#10112B 55%,#0B2420 100%)}
+
+ /* الشريط الجانبي: لوح طيني زجاجي عائم */
+ aside{background:linear-gradient(165deg,rgba(99,102,241,.78),rgba(49,46,129,.88) 50%,rgba(4,120,87,.78));
+  backdrop-filter:blur(22px) saturate(175%);-webkit-backdrop-filter:blur(22px) saturate(175%);
+  border:1px solid rgba(255,255,255,.42);
+  box-shadow:inset 2px 2px 7px rgba(255,255,255,.34),inset -9px -12px 22px rgba(30,27,75,.42),22px 26px 48px -24px rgba(49,46,129,.72)}
+ @media(min-width:1024px){aside{border-radius:30px}}
+ aside nav button{border-radius:16px;transition:background .18s,transform .18s,box-shadow .18s}
+ aside nav button:hover{background:rgba(255,255,255,.16);box-shadow:inset 1.5px 1.5px 4px rgba(255,255,255,.3),inset -4px -5px 9px rgba(30,27,75,.28)}
+ aside nav button .ico{border-radius:14px;background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.1));
+  border:1px solid rgba(255,255,255,.34);
+  box-shadow:inset 1.5px 1.5px 4px rgba(255,255,255,.5),inset -3px -4px 8px rgba(30,27,75,.3),5px 7px 13px -7px rgba(0,0,0,.55)}
+ aside nav button.active{background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(224,231,255,.88));color:#312E81;
+  box-shadow:inset 2px 2px 5px #fff,inset -5px -6px 11px rgba(79,70,229,.18),10px 13px 24px -13px rgba(0,0,0,.6)}
+ aside nav button.active .ico{background:linear-gradient(145deg,#FDBA74,#F97316 58%,#EA580C);color:#fff;border-color:rgba(255,255,255,.55);
+  box-shadow:inset 1.5px 1.5px 4px rgba(255,255,255,.65),inset -3px -4px 8px rgba(154,52,18,.42),6px 8px 15px -7px rgba(234,88,12,.85)}
+ .brand .sun{border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.1));
+  box-shadow:inset 1.5px 1.5px 4px rgba(255,255,255,.55),inset -3px -4px 8px rgba(30,27,75,.3),6px 8px 15px -8px rgba(0,0,0,.55)}
+ .side-stats,.side-backup{border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.08));
+  box-shadow:inset 1.5px 1.5px 4px rgba(255,255,255,.36),inset -4px -5px 10px rgba(30,27,75,.3)}
+
+ /* الترويسة: كبسولة طينية زجاجية عائمة */
+ .topbar{top:10px;border:1px solid var(--clay-border);border-radius:22px;padding:10px 16px;
+  background:var(--clay-surface)!important;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:var(--clay-shadow-sm)}
+ .hdr-btn,#menuBtn{border-radius:15px!important;border:1px solid var(--clay-border)!important;background:var(--clay-surface-soft)!important;
+  box-shadow:var(--clay-shadow-sm);transition:transform .15s,box-shadow .15s}
+ .hdr-btn:hover{transform:translateY(-1px)}
+ .hdr-btn.tv-btn{background:linear-gradient(145deg,#FDBA74,#F97316 58%,#EA580C)!important;color:#431407!important;border-color:rgba(255,255,255,.6)!important;
+  box-shadow:inset 1.5px 1.5px 4px rgba(255,255,255,.65),inset -4px -5px 10px rgba(154,52,18,.4),9px 12px 22px -13px rgba(234,88,12,.8)}
+ .save-badge{box-shadow:var(--clay-well)}
+ html[data-theme="dark"] .topbar{background:var(--clay-surface)!important}
+
+ /* البطاقات والبلاطات: زجاج طيني ناعم ثلاثي الأبعاد */
+ #main .card,#main .tbl-wrap,#main .lang-card,#main .dtile,.modal{
+  background:var(--clay-surface);border:1px solid var(--clay-border);border-radius:25px;
+  backdrop-filter:blur(16px) saturate(165%);-webkit-backdrop-filter:blur(16px) saturate(165%);
+  box-shadow:var(--clay-shadow)}
+ #main .bento .tile,#main .small-card{border:1px solid var(--clay-border);border-radius:27px;
+  background:var(--clay-surface);backdrop-filter:blur(16px) saturate(165%);-webkit-backdrop-filter:blur(16px) saturate(165%);
+  box-shadow:var(--clay-shadow);transition:transform .2s,box-shadow .2s}
+ #main .small-card:hover{transform:translateY(-3px);
+  box-shadow:inset 2px 2px 6px rgba(255,255,255,.95),inset -7px -9px 16px rgba(79,70,229,.1),20px 26px 42px -22px rgba(49,46,129,.55)}
+ #main .bento .tile.alt-indigo{background:linear-gradient(145deg,rgba(224,231,255,.94),rgba(199,210,254,.62))}
+ #main .bento .tile.alt-emerald{background:linear-gradient(145deg,rgba(209,250,229,.94),rgba(167,243,208,.58))}
+ #main .bento .tile.alt-orange{background:linear-gradient(145deg,rgba(255,237,213,.95),rgba(254,215,170,.6))}
+ html[data-theme="dark"] #main .bento .tile.alt-indigo{background:linear-gradient(145deg,rgba(55,48,163,.78),rgba(38,40,90,.66))}
+ html[data-theme="dark"] #main .bento .tile.alt-emerald{background:linear-gradient(145deg,rgba(6,95,70,.72),rgba(18,59,46,.66))}
+ html[data-theme="dark"] #main .bento .tile.alt-orange{background:linear-gradient(145deg,rgba(154,52,18,.66),rgba(58,36,21,.7))}
+ #main .bento .tile.welcome,#main .hero{border-radius:29px;border:1px solid rgba(255,255,255,.42);
+  box-shadow:inset 2px 2px 8px rgba(255,255,255,.34),inset -11px -14px 26px rgba(30,27,75,.44),24px 30px 52px -26px rgba(49,46,129,.78),8px 10px 22px -14px rgba(5,150,105,.5)}
+ #main .bento .tile.tv-tile{border-radius:29px;
+  box-shadow:inset 2px 2px 8px rgba(255,255,255,.32),inset -11px -14px 26px rgba(30,27,75,.44),24px 30px 52px -26px rgba(49,46,129,.78)}
+ .welcome-stats,.welcome .now-next{border-radius:18px;
+  box-shadow:inset 1.5px 1.5px 5px rgba(255,255,255,.3),inset -5px -6px 12px rgba(30,27,75,.32)}
+ #main .stat .bar{height:7px;border-radius:99px;background:linear-gradient(90deg,#4F46E5,#059669,#F97316);
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.6),3px 4px 9px -5px rgba(79,70,229,.65)}
+ #main .alert{border-radius:21px;box-shadow:var(--clay-shadow-sm)}
+ #main .lesson-row{border-radius:16px;box-shadow:var(--clay-well)}
+ .progress{height:10px;box-shadow:var(--clay-well)}
+ .progress i{background:linear-gradient(90deg,#4F46E5,#059669,#F97316);
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.65)}
+
+ /* الأزرار: طين منتفخ يُضغط */
+ .btn:not(.tv .btn,.inv-tv .btn,.tvx .btn,.xl .btn,.xl-exact .btn,.reg-sheet .btn,.sheet .btn){
+  border-radius:16px;border:1px solid rgba(255,255,255,.45);
+  background:linear-gradient(145deg,#818CF8,#4F46E5 56%,#4338CA);color:#fff;
+  box-shadow:inset 2px 2px 5px rgba(255,255,255,.5),inset -5px -7px 12px rgba(30,27,75,.42),11px 14px 26px -14px rgba(79,70,229,.85);
+  transition:transform .15s,box-shadow .15s,filter .15s}
+ .btn:not(.tv .btn,.inv-tv .btn,.tvx .btn,.xl .btn,.xl-exact .btn,.reg-sheet .btn,.sheet .btn):hover{transform:translateY(-2px);filter:brightness(1.06)}
+ .btn:not(.tv .btn,.inv-tv .btn,.tvx .btn,.xl .btn,.xl-exact .btn,.reg-sheet .btn,.sheet .btn):active{transform:translateY(1px) scale(.985);
+  box-shadow:inset 3px 3px 9px rgba(30,27,75,.45),inset -2px -2px 6px rgba(255,255,255,.3),4px 6px 13px -9px rgba(79,70,229,.8)}
+ .btn.gold:not(.tv .btn,.inv-tv .btn,.tvx .btn,.xl .btn,.xl-exact .btn,.reg-sheet .btn,.sheet .btn){
+  background:linear-gradient(145deg,#FDBA74,#F97316 56%,#EA580C);color:#431407;
+  box-shadow:inset 2px 2px 5px rgba(255,255,255,.68),inset -5px -7px 12px rgba(154,52,18,.42),11px 14px 26px -14px rgba(234,88,12,.85)}
+ .btn.ghost:not(.tv .btn,.inv-tv .btn,.tvx .btn,.xl .btn,.xl-exact .btn,.reg-sheet .btn,.sheet .btn){
+  background:var(--clay-surface-soft);color:#3730A3;border:1px solid var(--clay-border);box-shadow:var(--clay-shadow-sm)}
+ html[data-theme="dark"] .btn.ghost:not(.tv .btn,.inv-tv .btn,.tvx .btn,.xl .btn,.xl-exact .btn,.reg-sheet .btn,.sheet .btn){color:#E0E7FF}
+ .btn.danger:not(.tv .btn,.inv-tv .btn,.tvx .btn,.xl .btn,.xl-exact .btn,.reg-sheet .btn,.sheet .btn){
+  background:linear-gradient(145deg,rgba(254,226,226,.92),rgba(254,202,202,.66));color:#B3261E;border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 1.5px 1.5px 4px rgba(255,255,255,.9),inset -4px -5px 10px rgba(179,38,30,.16),9px 12px 22px -15px rgba(179,38,30,.55)}
+ .quick-row .btn.glassy{background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.12));color:#fff;
+  border:1px solid rgba(255,255,255,.48);
+  box-shadow:inset 1.5px 1.5px 4px rgba(255,255,255,.5),inset -4px -5px 10px rgba(30,27,75,.3),8px 10px 20px -13px rgba(0,0,0,.55)}
+ .quick-row .btn.white{background:linear-gradient(145deg,#fff,#E0E7FF);color:#312E81;
+  box-shadow:inset 2px 2px 5px #fff,inset -5px -6px 11px rgba(79,70,229,.2),10px 13px 24px -14px rgba(0,0,0,.55)}
+ .glass-tabs button{border-radius:99px;border:1px solid var(--clay-border);background:var(--clay-surface-soft);
+  box-shadow:var(--clay-shadow-sm);transition:transform .15s,box-shadow .15s}
+ .glass-tabs button:hover{transform:translateY(-1px)}
+ .glass-tabs button.active{background:linear-gradient(145deg,#818CF8,#4F46E5 58%,#047857);color:#fff;border-color:rgba(255,255,255,.5);
+  box-shadow:inset 2px 2px 5px rgba(255,255,255,.5),inset -5px -7px 12px rgba(30,27,75,.4),0 0 0 2px rgba(249,115,22,.55),11px 14px 26px -15px rgba(79,70,229,.85)}
+ .lang-card .lang-switch{border-radius:15px;box-shadow:var(--clay-well)}
+ .lang-card .lang-switch button{border-radius:12px}
+ .lang-card .lang-switch button.on{background:linear-gradient(145deg,#818CF8,#4F46E5);color:#fff;
+  box-shadow:inset 1.5px 1.5px 4px rgba(255,255,255,.5),inset -4px -5px 9px rgba(30,27,75,.4),7px 9px 18px -11px rgba(79,70,229,.85)}
+ #main .att-btns button{border-radius:99px;border:1px solid var(--clay-border);background:var(--clay-surface-soft);box-shadow:var(--clay-shadow-sm)}
+ .check-item .mark{box-shadow:inset 1.5px 1.5px 3px rgba(255,255,255,.75),inset -2.5px -3px 6px rgba(49,46,129,.18),4px 5px 10px -6px rgba(49,46,129,.5)}
+ .chip{box-shadow:inset 1px 1px 3px rgba(255,255,255,.85),inset -2.5px -3px 6px rgba(49,46,129,.14)}
+
+ /* الحقول: آبار طينية مضغوطة */
+ #main input:not(.xl input,.xl-exact input,.reg-sheet input,.tv input,.inv-tv input,.tvx input,.sheet input),
+ #main select:not(.xl select,.xl-exact select,.reg-sheet select,.tv select,.inv-tv select,.tvx select,.sheet select),
+ #main textarea:not(.xl textarea,.xl-exact textarea,.reg-sheet textarea,.tv textarea,.inv-tv textarea,.tvx textarea,.sheet textarea),
+ .modal input,.modal select,.modal textarea{
+  border-radius:16px;border:1px solid var(--clay-border);background:var(--clay-surface-soft);box-shadow:var(--clay-well)}
+ #main input:focus,#main select:focus,#main textarea:focus,.modal input:focus,.modal select:focus,.modal textarea:focus{
+  outline:3px solid rgba(249,115,22,.4);border-color:#4F46E5;
+  box-shadow:var(--clay-well),0 0 0 5px rgba(79,70,229,.16)}
+
+ /* الجداول العامة فقط — سجلات Excel وTV خارجها تماماً */
+ #main .tbl-wrap th:not(.xl th,.xl-exact th,.reg-sheet th,.tv th,.inv-tv th,.tvx th,.sheet th){
+  background:linear-gradient(145deg,rgba(224,231,255,.96),rgba(199,210,254,.72));color:#312E81}
+ html[data-theme="dark"] #main .tbl-wrap th:not(.xl th,.xl-exact th,.reg-sheet th,.tv th,.inv-tv th,.tvx th,.sheet th){
+  background:linear-gradient(145deg,rgba(55,48,163,.85),rgba(38,40,90,.8));color:#E0E7FF}
+ #main .tbl-wrap tbody tr:hover td:not(.xl td,.xl-exact td,.reg-sheet td,.tv td,.inv-tv td,.tvx td,.sheet td){
+  background:rgba(99,102,241,.09)}
+
+ /* كبسولة الهاتف */
+ @media(max-width:1023px){
+  .bottom-nav{background:linear-gradient(160deg,rgba(255,255,255,.9),rgba(224,231,255,.66) 58%,rgba(209,250,229,.6));
+   border:1px solid rgba(255,255,255,.92);
+   box-shadow:inset 2px 2px 6px rgba(255,255,255,.98),inset -7px -9px 16px rgba(79,70,229,.13),18px 24px 44px -20px rgba(49,46,129,.62)}
+  html[data-theme="dark"] .bottom-nav{background:linear-gradient(160deg,rgba(49,46,129,.88),rgba(27,29,66,.82) 58%,rgba(6,78,59,.76));
+   border-color:rgba(255,255,255,.22);
+   box-shadow:inset 2px 2px 6px rgba(255,255,255,.2),inset -7px -9px 16px rgba(0,0,0,.36),18px 24px 44px -20px rgba(0,0,0,.8)}
+  .bottom-nav button.active .disc{background:linear-gradient(145deg,#A5B4FC,#4F46E5 52%,#047857);
+   box-shadow:inset 2px 2px 5px rgba(255,255,255,.55),inset -5px -7px 12px rgba(30,27,75,.45),0 0 0 3px #fff,0 0 0 5px #F97316,15px 18px 30px -14px rgba(79,70,229,.9)}
+ }
+ #toast{border-radius:99px;background:linear-gradient(145deg,#3730A3,#1E1B4B 60%,#064E3B);
+  border:1px solid rgba(255,255,255,.4);
+  box-shadow:inset 1.5px 1.5px 4px rgba(255,255,255,.4),inset -4px -5px 10px rgba(0,0,0,.35),14px 18px 36px -16px rgba(30,27,75,.8)}
+ .modal-bg{background:rgba(30,27,75,.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+ :focus-visible{outline:3px solid rgba(249,115,22,.65);outline-offset:2px}
+ @media(prefers-reduced-motion:reduce){
+  #main .bento .tile,#main .small-card,.btn,.glass-tabs button,aside nav button{transition:none}
+  #main .small-card:hover,.btn:hover,.glass-tabs button:hover{transform:none}
+ }
+}
+</style>
+
 </body>
 </html>
