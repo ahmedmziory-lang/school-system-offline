@@ -1,12 +1,16 @@
 {
  "settings": {
-  "schoolName": "مدرستي",
+  "schoolName": "دێرين",
   "lessonStart": "08:00",
   "lessonMins": 40,
-  "breakMins": 10,
+  "breakMins": 5,
   "longBreakAfter": 3,
-  "longBreakMins": 20,
-  "periodsPerDay": 6
+  "longBreakMins": 10,
+  "periodsPerDay": 6,
+  "principal": "دلێر حسێن سەعيد",
+  "schoolYear": "2026-2027",
+  "schoolType": "gov",
+  "lang": "ar"
  },
  "teachers": [],
  "classes": [
