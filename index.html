@@ -1909,7 +1909,89 @@ function downloadPrintFile(){
     +'@media print{body{background:#fff}.toolbar{display:none}.sheet{box-shadow:none;margin:0;padding:0;max-width:none;width:100%}}'+'*{font-family:"Noto Naskh Arabic",serif}'
     +'</style></head><body>'
     +'<div class="toolbar"><b>'+esc(lastPrintDoc.title)+'</b><button onclick="window.print()">'+icon('printer')+' '+trText('طباعة / حفظ PDF')+'</button></div>'
-    +lastPrintDoc.sheet+'</body></html>';
+    +lastPrintDoc.sheet+'
+<script>
+'use strict';
+/* ===== مطابقة المراقبين مع الأساسي: عدم توفر، سقف، تثبيت، فترة، بدء جديد ===== */
+function invPins(){S.inv.pinned=S.inv.pinned||{};return S.inv.pinned}
+function invPinToggle(sec){var a=S.inv.assignments[invDayId]||{};var tid=a[sec];
+  if(!tid)return toast('عيّن مراقباً أولاً ثم ثبّته');
+  var pins=invPins();pins[invDayId]=pins[invDayId]||{};
+  if(pins[invDayId][sec]===tid)delete pins[invDayId][sec];else pins[invDayId][sec]=tid;
+  save();render();toast(pins[invDayId][sec]?'ثُبّت المراقب في القطاع':'أُلغي التثبيت')}
+function invDayPeriod(id,val){var d=S.inv.days.find(function(x){return x.id===id});if(!d)return;
+  d.period=val;save();render()}
+function invFreshStart(){openModal('<h3>بدء جديد</h3><p class="muted">هوية المدرسة تبقى كما هي.</p><div class="row mt">'
+  +'<button class="btn" data-click="invFresh(\'dist\')">مسح التوزيع فقط</button>'
+  +'<button class="btn" data-click="invFresh(\'days\')">مسح الأيام والتوزيع</button>'
+  +'<button class="btn" data-click="invFresh(\'teachers\')">مسح المعلمين</button>'
+  +'<button class="btn danger" data-click="invFresh(\'all\')">مسح الكل</button>'
+  +'<button class="btn ghost" data-click="closeModal()">إلغاء</button></div>')}
+function invFresh(kind){window.invUndoStack=window.invUndoStack||[];window.invUndoStack.push(JSON.stringify({a:S.inv.assignments,s:S.inv.second||{}}));
+  if(kind==='dist'||kind==='days'||kind==='all'){S.inv.assignments={};S.inv.pinned={};if(S.inv.second)S.inv.second={};if(S.inv.att)S.inv.att={}}
+  if(kind==='days'||kind==='all'){S.inv.days=[];invDayId=''}
+  if(kind==='teachers'||kind==='all'){S.inv.teachers=[];S.inv.assignments={};S.inv.pinned={}}
+  closeModal();save();render();toast('تم البدء الجديد')}
+/* توزيع تلقائي يحترم التثبيت وعدم التوفر والسقف */
+var _invAutoPrev=invAuto;
+invAuto=function(){window.invUndoStack=window.invUndoStack||[];window.invUndoStack.push(JSON.stringify({a:S.inv.assignments,s:S.inv.second||{}}));showLoader(600);
+  var days=S.inv.days.slice().sort(function(a,b){return a.date<b.date?-1:1});
+  var usedSector={},counts={},pins=invPins();
+  days.forEach(function(d){var a={},today=new Set();
+    var sched=S.inv.schedule.filter(function(r){return r.date===d.date});
+    var own=function(t){return sched.some(function(r){return (t.subjects||[]).indexOf(r.subject)>=0&&(t.grades||[]).map(String).indexOf(String(r.grade))>=0})};
+    var unav=function(t){return (t.unavailable||[]).indexOf(d.date)>=0};
+    var capped=function(t){return t.cap&& (counts[t.id]||0)>=t.cap};
+    for(var s=1;s<=d.sectors;s++){var pin=pins[d.id]&&pins[d.id][s];
+      if(pin&&S.inv.teachers.some(function(t){return t.id===pin})&&!today.has(pin)){
+        a[s]=pin;today.add(pin);counts[pin]=(counts[pin]||0)+1;
+        (usedSector[pin]=usedSector[pin]||{})[s]=1;continue}
+      var cand=S.inv.teachers.filter(function(t){return !today.has(t.id)&&!own(t)&&!unav(t)&&!capped(t)&&!(usedSector[t.id]&&usedSector[t.id][s])});
+      if(!cand.length)cand=S.inv.teachers.filter(function(t){return !today.has(t.id)&&!own(t)&&!unav(t)&&!capped(t)});
+      if(!cand.length)cand=S.inv.teachers.filter(function(t){return !today.has(t.id)&&!unav(t)});
+      if(!cand.length)break;
+      cand.sort(function(x,y){return ((counts[x.id]||0)-(counts[y.id]||0))||((x.level==='strong'?0:1)-(y.level==='strong'?0:1))});
+      var pick=cand[0];a[s]=pick.id;today.add(pick.id);counts[pick.id]=(counts[pick.id]||0)+1;
+      (usedSector[pick.id]=usedSector[pick.id]||{})[s]=1}
+    S.inv.assignments[d.id]=a});
+  logAudit('توزيع مراقبين تلقائي');save();render();toast('تم التوزيع التلقائي')};
+/* حقن الواجهة */
+var _vInv2=vInvigilators;
+vInvigilators=function(){_vInv2();var main=$('#main');if(!main)return;
+  var row=main.querySelector('.inv-bigrow');
+  if(row&&!row.querySelector('[data-fresh]')){
+    var b=document.createElement('button');b.className='btn danger';b.setAttribute('data-fresh','1');
+    b.setAttribute('data-click','invFreshStart()');b.textContent='بدء جديد';row.appendChild(b)}
+  if(invTab==='dist'&&invDayId){
+    var d=S.inv.days.find(function(x){return x.id===invDayId});
+    if(d&&row){var sel=document.createElement('select');
+      sel.innerHTML='<option value="morning"'+(d.period!=='evening'?' selected':'')+'>صباحي</option><option value="evening"'+(d.period==='evening'?' selected':'')+'>مسائي</option>';
+      sel.setAttribute('data-change',"invDayPeriod('"+d.id+"',this.value)");row.appendChild(sel)}
+    var pins=invPins()[invDayId]||{};
+    main.querySelectorAll('.grid .card').forEach(function(card,i){var s=i+1;
+      var btn=document.createElement('button');btn.className='btn small '+(pins[s]?'gold':'ghost');
+      btn.textContent=pins[s]?'📌 مثبت — إلغاء التثبيت':'📌 تثبيت المراقب';
+      btn.setAttribute('data-click','invPinToggle('+s+')');card.appendChild(btn)})}
+  if(invTab==='teachers'){
+    main.querySelectorAll('table tr').forEach(function(tr,i){if(!i)return;var t=S.inv.teachers[i-1];if(!t)return;
+      var td=document.createElement('td');
+      td.innerHTML='<button class="btn small ghost" data-click="invTeacherExtra(\''+t.id+'\')">عدم توفر/سقف</button>'
+        +((t.unavailable&&t.unavailable.length)?'<div class="muted">غير متاح: '+esc(t.unavailable.join('، '))+'</div>':'')
+        +(t.cap?'<div class="muted">سقف المراقبات: '+t.cap+'</div>':'');
+      tr.appendChild(td)});
+    var th=main.querySelector('table tr');if(th){var h=document.createElement('th');h.textContent='عدم التوفر والسقف';th.appendChild(h)}}
+  translateDom(main)};
+function invTeacherExtra(id){var t=S.inv.teachers.find(function(x){return x.id===id});if(!t)return;
+  openModal('<h3>'+esc(t.name)+'</h3><div class="form-grid">'
+  +fld('أيام غير متاح فيها (تواريخ مفصولة بفاصلة)','itUnav',(t.unavailable||[]).join(', '))
+  +fld('سقف المراقبات (فارغ = بلا سقف)','itCap',t.cap||'')
+  +'</div>'+modalBtns("invTeacherExtraSave('"+id+"')"))}
+function invTeacherExtraSave(id){var t=S.inv.teachers.find(function(x){return x.id===id});if(!t)return;
+  t.unavailable=$('#itUnav').value.split(/[،,]/).map(function(x){return x.trim()}).filter(Boolean);
+  var cap=parseInt($('#itCap').value,10);t.cap=cap>0?cap:0;
+  closeModal();save();render();toast('تم الحفظ')}
+</script>
+</body></html>';
   download(lastPrintDoc.title.replace(/[\\/:*?"<>|]/g,'-')+'.html',html,'text/html;charset=utf-8');
   toast('نُزّل ملف الطباعة — افتحه بالمتصفح واطبعه أو احفظه PDF');
 }
